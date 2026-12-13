@@ -6,19 +6,13 @@ A containerized full-stack billing and inventory management application built wi
 
 ---
 
-## 📸 Preview
-
-![Billing Software Dashboard](https://portfolio-images-amarnadh1.s3.ap-south-1.amazonaws.com/Project1/Dashboard.png)
-
----
-
 ## ✨ Key Features
 
 - **Stateless JWT Role-Based Access Control (RBAC):** Separate `ROLE_ADMIN` and `ROLE_USER` permissions enforced via `SecurityConfig` and `JwtRequestFilter` (`SessionCreationPolicy.STATELESS`).
 - **Admin Management:** Create/delete product categories and items with image uploads, register new staff/user accounts, and manage users (`/api/v1.0/admin/**`).
 - **Billing & Order Processing:** Browse items by category, place customer orders, retrieve latest orders, and delete orders.
 - **Online Payment Integration:** Razorpay order creation and signature verification endpoints (`/api/v1.0/payments/create-order`, `/api/v1.0/payments/verify`).
-- **Cloud Media Storage:** Product/category images stored in **AWS S3** (`software.amazon.awssdk:s3`).
+- **Cloud Media Storage:** Integrated with **AWS S3** (`software.amazon.awssdk:s3`) for product/category image storage *(previously active during initial deployment; AWS S3 uploads are currently inactive following AWS free-tier trial expiration)*.
 - **Sales Dashboard:** Live metrics endpoint (`/api/v1.0/dashboard`) for tracking store activity.
 - **Dockerized Deployment:** Packaged via Maven Wrapper and `eclipse-temurin:21-jdk` for cloud deployment on Render.
 
@@ -31,7 +25,7 @@ A containerized full-stack billing and inventory management application built wi
 | **Backend** | Java 21, Spring Boot 3.2.5, Spring Web, Spring Data JPA, Spring Security, JWT (`jjwt` 0.11.5), Lombok |
 | **Frontend** | React 19, Vite 7, React Router 7, Axios, Bootstrap 5, React Hot Toast |
 | **Database** | MySQL (`mysql-connector-j`) |
-| **Cloud & Payments** | AWS S3 SDK v2 (`2.30.31`), Razorpay Java SDK (`1.4.1`) |
+| **Cloud & Payments** | AWS S3 SDK v2 (`2.30.31` — *used previously before AWS free-tier trial expiration*), Razorpay Java SDK (`1.4.1`) |
 | **Deployment** | Docker (`eclipse-temurin:21-jdk`), Maven Wrapper (`mvnw`), Render |
 
 ---
@@ -69,8 +63,8 @@ DB_URL=jdbc:mysql://localhost:3306/billing_db
 DB_USERNAME=your_mysql_user
 DB_PASSWORD=your_mysql_password
 FRONTEND_URL=http://localhost:5173
-AWS_ACCESS_KEY=your_aws_access_key
-AWS_SECRET_KEY=your_aws_secret_key
+AWS_ACCESS_KEY=your_aws_access_key        # Optional / inactive if not using S3
+AWS_SECRET_KEY=your_aws_secret_key        # Optional / inactive if not using S3
 AWS_REGION=ap-south-1
 AWS_BUCKET_NAME=your_s3_bucket
 RAZORPAY_KEY_ID=your_razorpay_key_id
