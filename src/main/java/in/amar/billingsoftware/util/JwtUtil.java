@@ -20,7 +20,7 @@ public class JwtUtil {
     private String secretKey;
 
     private Key getSignKey() {
-        return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+        return Keys.hmacShaKeyFor(secretKey.getBytes());
     }
 
     private static final long JWT_EXPIRATION_TIME = 1000 * 60 * 60 * 10;//10hrs expiration time
